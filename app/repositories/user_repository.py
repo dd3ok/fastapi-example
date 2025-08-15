@@ -8,6 +8,10 @@ class UserRepository:
         result = await db.execute(select(User).where(User.id == user_id))
         return result.scalars().first()
 
+    async def get_by_email(self, db: AsyncSession, email: str):
+        result = await db.execute(select(User).where(User.email == email))
+        return result.scalars().first()
+
     async def get_all(self, db: AsyncSession):
         result = await db.execute(select(User))
         return result.scalars().all()

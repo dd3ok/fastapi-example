@@ -1,7 +1,5 @@
 from sqlalchemy import Column, Integer, String
-from sqlalchemy.orm import declarative_base
-
-Base = declarative_base()
+from .base import Base  # 방금 만든 base.py 파일에서 Base를 가져옵니다.
 
 class User(Base):
     __tablename__ = "users"
